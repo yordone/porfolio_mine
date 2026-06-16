@@ -1,9 +1,5 @@
 import { useState, useCallback, createContext, useContext } from 'react';
 import '../admin/AdminShared.css';
-
-/* =============================================
-   STAT CARD
-   ============================================= */
 export function StatCard({ label, value, sub }) {
   return (
     <div className="stat-card">
@@ -13,10 +9,6 @@ export function StatCard({ label, value, sub }) {
     </div>
   );
 }
-
-/* =============================================
-   TOGGLE
-   ============================================= */
 export function Toggle({ active, onToggle, label }) {
   return (
     <button className="admin-toggle" onClick={onToggle} type="button">
@@ -27,15 +19,9 @@ export function Toggle({ active, onToggle, label }) {
     </button>
   );
 }
-
-/* =============================================
-   TOAST SYSTEM
-   ============================================= */
 const ToastContext = createContext(null);
-
 export function ToastProvider({ children }) {
   const [toasts, setToasts] = useState([]);
-
   const addToast = useCallback((message, type = 'success') => {
     const id = Date.now();
     setToasts((prev) => [...prev, { id, message, type }]);
@@ -43,11 +29,9 @@ export function ToastProvider({ children }) {
       setToasts((prev) => prev.filter((t) => t.id !== id));
     }, 3000);
   }, []);
-
   const removeToast = useCallback((id) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
   }, []);
-
   return (
     <ToastContext.Provider value={addToast}>
       {children}
@@ -64,7 +48,6 @@ export function ToastProvider({ children }) {
     </ToastContext.Provider>
   );
 }
-
 export function useToast() {
   const context = useContext(ToastContext);
   if (!context) {
@@ -72,10 +55,6 @@ export function useToast() {
   }
   return context;
 }
-
-/* =============================================
-   MODAL
-   ============================================= */
 export function Modal({ title, onClose, children }) {
   return (
     <div className="modal-overlay" onClick={onClose}>
@@ -89,13 +68,8 @@ export function Modal({ title, onClose, children }) {
     </div>
   );
 }
-
-/* =============================================
-   FILE DROPZONE
-   ============================================= */
 export function FileDropzone({ onFileDrop, accept, label, currentFile }) {
   const [isDragActive, setIsDragActive] = useState(false);
-
   const handleDrag = useCallback((e) => {
     e.preventDefault();
     e.stopPropagation();
@@ -105,7 +79,6 @@ export function FileDropzone({ onFileDrop, accept, label, currentFile }) {
       setIsDragActive(false);
     }
   }, []);
-
   const handleDrop = useCallback((e) => {
     e.preventDefault();
     e.stopPropagation();
@@ -114,14 +87,12 @@ export function FileDropzone({ onFileDrop, accept, label, currentFile }) {
       onFileDrop(e.dataTransfer.files[0]);
     }
   }, [onFileDrop]);
-
   const handleChange = useCallback((e) => {
     e.preventDefault();
     if (e.target.files && e.target.files[0]) {
       onFileDrop(e.target.files[0]);
     }
   }, [onFileDrop]);
-
   return (
     <div
       className={`file-dropzone ${isDragActive ? 'active' : ''}`}

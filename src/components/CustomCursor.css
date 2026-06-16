@@ -1,7 +1,3 @@
-/* =============================================
-   CUSTOM CURSOR
-   ============================================= */
-
 .custom-cursor {
   width: 10px;
   height: 10px;
@@ -17,7 +13,6 @@
   top: -100px;
   left: -100px;
 }
-
 .cursor-ring {
   width: 36px;
   height: 36px;
@@ -34,35 +29,27 @@
   top: -100px;
   left: -100px;
 }
-
-/* Hover state — expanded ring */
 .custom-cursor.hovering {
   width: 6px;
   height: 6px;
 }
-
 .cursor-ring.hovering {
   width: 56px;
   height: 56px;
   border-color: var(--color-accent);
 }
-
-/* Link hover — slightly larger dot */
 .custom-cursor.link-hover {
   width: 14px;
   height: 14px;
   background: var(--color-accent);
   mix-blend-mode: normal;
 }
-
 .cursor-ring.link-hover {
   width: 44px;
   height: 44px;
   border-color: var(--color-accent);
   opacity: 0.5;
 }
-
-/* Hide on touch */
 @media (hover: none) and (pointer: coarse) {
   .custom-cursor,
   .cursor-ring {

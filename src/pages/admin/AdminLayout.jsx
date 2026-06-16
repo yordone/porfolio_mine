@@ -1,7 +1,6 @@
 import { Outlet, NavLink, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import './AdminLayout.css';
-
 const navItems = [
   {
     to: '/admin/dashboard',
@@ -54,7 +53,6 @@ const navItems = [
     ),
   },
 ];
-
 const pageTitles = {
   '/admin/dashboard': 'Dashboard',
   '/admin/projects': 'Projects',
@@ -62,26 +60,21 @@ const pageTitles = {
   '/admin/skills': 'Skills',
   '/admin/settings': 'Settings',
 };
-
 export default function AdminLayout() {
   const { logout, isLoggedIn } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-
   if (!isLoggedIn) {
     return <Navigate to="/admin/login" replace />;
   }
-
   const currentTitle = pageTitles[location.pathname] || 'Dashboard';
-
   const handleLogout = () => {
     logout();
     navigate('/admin/login');
   };
-
   return (
     <div className="admin-layout">
-      {/* Sidebar */}
+      {}
       <aside className="admin-sidebar">
         <div className="sidebar-header">
           <a href="/" className="sidebar-logo" target="_blank" rel="noopener noreferrer">
@@ -92,7 +85,6 @@ export default function AdminLayout() {
           </a>
           <p className="sidebar-label">Admin Panel</p>
         </div>
-
         <nav className="sidebar-nav">
           {navItems.map((item) => (
             <NavLink
@@ -106,10 +98,8 @@ export default function AdminLayout() {
               {item.label}
             </NavLink>
           ))}
-
           <div className="sidebar-divider" />
         </nav>
-
         <div className="sidebar-footer">
           <button className="sidebar-link logout" onClick={handleLogout}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -121,8 +111,7 @@ export default function AdminLayout() {
           </button>
         </div>
       </aside>
-
-      {/* Main */}
+      {}
       <div className="admin-main">
         <header className="admin-topbar">
           <h1 className="topbar-title">{currentTitle}</h1>
@@ -130,7 +119,6 @@ export default function AdminLayout() {
             <div className="topbar-avatar">SY</div>
           </div>
         </header>
-
         <main className="admin-content">
           <Outlet />
         </main>

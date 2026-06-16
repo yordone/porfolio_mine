@@ -5,54 +5,40 @@ import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../context/AuthContext';
 import { getCode } from 'country-list';
 import './DashboardPage.css';
-
 export default function DashboardPage() {
   const navigate = useNavigate();
   const { session } = useAuth();
-  
   const [projects, setProjects] = useState([]);
   const [skills, setSkills] = useState([]);
   const [profile, setProfile] = useState({});
   const [loading, setLoading] = useState(true);
-
   useEffect(() => {
     async function loadData() {
       if (!session?.user?.id) return;
-
       const [projectsRes, skillsRes, profileRes] = await Promise.all([
         supabase.from('projects').select('*').order('order', { ascending: true }),
         supabase.from('skills').select('*').order('order', { ascending: true }),
         supabase.from('profile').select('*').eq('id', session.user.id).maybeSingle()
       ]);
-
       if (projectsRes.data) setProjects(projectsRes.data);
       if (skillsRes.data) setSkills(skillsRes.data);
       if (profileRes.data) setProfile(profileRes.data);
-
       setLoading(false);
     }
-
     loadData();
   }, [session]);
-
   const publishedCount = projects.filter(p => p.published).length;
-  
   const recentProjects = projects.slice(0, 4);
-
   const getLocationCode = (loc) => {
     if (!loc) return '--';
     const parts = loc.split(',');
     const country = parts[parts.length - 1].trim();
-    
     const code = getCode(country);
     if (code) return code;
-    
     return country.substring(0, 2).toUpperCase();
   };
-
   return (
     <>
-
       <div className="dashboard-stats">
         <StatCard
           label="Total Projects"
@@ -75,8 +61,6 @@ export default function DashboardPage() {
           sub={profile.location || 'Not set'}
         />
       </div>
-
-
       <div className="dashboard-section">
         <p className="dashboard-section-title">Quick Actions</p>
         <div className="quick-actions">
@@ -100,8 +84,6 @@ export default function DashboardPage() {
           </button>
         </div>
       </div>
-
-
       <div className="dashboard-section">
         <p className="dashboard-section-title">Recent Projects</p>
         <div className="recent-projects">

@@ -10,7 +10,6 @@ import ProjectsPage from './pages/admin/ProjectsPage';
 import ProfilePage from './pages/admin/ProfilePage';
 import SkillsPage from './pages/admin/SkillsPage';
 import SettingsPage from './pages/admin/SettingsPage';
-
 export default function App() {
   return (
     <BrowserRouter>
@@ -18,13 +17,11 @@ export default function App() {
         <ToastProvider>
           <CustomCursor />
           <Routes>
-            {/* Public portfolio */}
+            {}
             <Route path="/" element={<HomePage />} />
-
-            {/* Admin login */}
+            {}
             <Route path="/admin/login" element={<LoginPage />} />
-
-            {/* Protected admin routes */}
+            {}
             <Route path="/admin" element={<AdminLayout />}>
               <Route index element={<Navigate to="/admin/dashboard" replace />} />
               <Route path="dashboard" element={<DashboardPage />} />
@@ -33,8 +30,7 @@ export default function App() {
               <Route path="skills" element={<SkillsPage />} />
               <Route path="settings" element={<SettingsPage />} />
             </Route>
-
-            {/* Catch-all → home */}
+            {}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </ToastProvider>

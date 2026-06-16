@@ -3,7 +3,6 @@ import { Toggle, useToast } from '../../components/admin/AdminComponents';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../context/AuthContext';
 import './SettingsPage.css';
-
 export default function SettingsPage() {
   const { session } = useAuth();
   const [available, setAvailable] = useState(true);
@@ -13,7 +12,6 @@ export default function SettingsPage() {
     confirm: '',
   });
   const toast = useToast();
-
   useEffect(() => {
     async function loadStatus() {
       if (!session?.user?.id) return;
@@ -24,22 +22,19 @@ export default function SettingsPage() {
     }
     loadStatus();
   }, [session]);
-
   const handleAvailabilityToggle = async () => {
     const newStatus = !available;
-    setAvailable(newStatus); // Optimistic UI update
-    
+    setAvailable(newStatus); 
     if (session?.user?.id) {
       const { error } = await supabase.from('profile').update({ available: newStatus }).eq('id', session.user.id);
       if (error) {
         toast('Error updating status: ' + error.message, 'error');
-        setAvailable(!newStatus); // Revert on error
+        setAvailable(!newStatus); 
       } else {
         toast(newStatus ? 'Status set to available' : 'Status set to unavailable', 'success');
       }
     }
   };
-
   const handlePasswordChange = async (e) => {
     e.preventDefault();
     if (!passwords.current || !passwords.newPass) {
@@ -50,25 +45,18 @@ export default function SettingsPage() {
       toast('New passwords do not match', 'error');
       return;
     }
-
     toast('Updating password...', 'info');
-
-    // Verify current password first
     const { error: signInError } = await supabase.auth.signInWithPassword({
       email: session.user.email,
       password: passwords.current,
     });
-
     if (signInError) {
       toast('Current password is incorrect', 'error');
       return;
     }
-
-    // Update to new password
     const { error: updateError } = await supabase.auth.updateUser({
       password: passwords.newPass
     });
-
     if (updateError) {
       toast('Failed to update password: ' + updateError.message, 'error');
     } else {
@@ -76,10 +64,9 @@ export default function SettingsPage() {
       setPasswords({ current: '', newPass: '', confirm: '' });
     }
   };
-
   return (
     <>
-      {/* Availability */}
+      {}
       <div className="settings-section">
         <h2 className="settings-section-title">Availability Status</h2>
         <p className="settings-section-desc">
@@ -91,10 +78,8 @@ export default function SettingsPage() {
           label={available ? 'Available for freelance' : 'Currently unavailable'}
         />
       </div>
-
       <div className="settings-divider" />
-
-      {/* Password */}
+      {}
       <div className="settings-section">
         <h2 className="settings-section-title">Change Password</h2>
         <p className="settings-section-desc">
@@ -136,8 +121,6 @@ export default function SettingsPage() {
           </div>
         </form>
       </div>
-
-
     </>
   );
 }

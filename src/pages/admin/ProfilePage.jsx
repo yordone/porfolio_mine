@@ -3,7 +3,6 @@ import { useToast, FileDropzone } from '../../components/admin/AdminComponents';
 import { supabase, uploadFile } from '../../lib/supabase';
 import { useAuth } from '../../context/AuthContext';
 import { profile as initialProfile } from '../../data/placeholder';
-
 export default function ProfilePage() {
   const { session } = useAuth();
   const toast = useToast();
@@ -25,7 +24,6 @@ export default function ProfilePage() {
     socialsInstagram: initialProfile.socials?.instagram || '',
     socialsGithub: initialProfile.socials?.github || '',
   });
-
   useEffect(() => {
     async function loadProfile() {
       if (!session?.user?.id) return;
@@ -50,11 +48,9 @@ export default function ProfilePage() {
     }
     loadProfile();
   }, [session]);
-
   const updateField = (field, value) => {
     setForm((prev) => ({ ...prev, [field]: value }));
   };
-
   const handlePortraitDrop = async (file) => {
     toast('Uploading portrait...', 'info');
     try {
@@ -65,7 +61,6 @@ export default function ProfilePage() {
       toast('Upload failed: ' + err.message, 'error');
     }
   };
-
   const handleCVDrop = async (file) => {
     toast('Uploading CV...', 'info');
     try {
@@ -76,19 +71,15 @@ export default function ProfilePage() {
       toast('Upload failed: ' + err.message, 'error');
     }
   };
-
   const handleLocationChange = (e) => {
     const val = e.target.value;
     updateField('location', val);
-    
     if (locationTimer.current) clearTimeout(locationTimer.current);
-    
     if (val.length < 3) {
       setLocationSuggestions([]);
       setShowSuggestions(false);
       return;
     }
-
     locationTimer.current = setTimeout(async () => {
       try {
         const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(val)}&limit=5`);
@@ -100,9 +91,7 @@ export default function ProfilePage() {
       }
     }, 400);
   };
-
   const selectLocation = (sug) => {
-    // Simplify the location string by taking the most significant parts to keep it clean
     const parts = sug.display_name.split(',').map(p => p.trim());
     let shortName = sug.display_name;
     if (parts.length > 3) {
@@ -111,7 +100,6 @@ export default function ProfilePage() {
     updateField('location', shortName);
     setShowSuggestions(false);
   };
-
   const handleSave = async (e) => {
     e.preventDefault();
     toast('Saving profile...', 'info');
@@ -133,20 +121,17 @@ export default function ProfilePage() {
         github: form.socialsGithub
       }
     });
-
     if (error) {
       toast('Failed to save: ' + error.message, 'error');
     } else {
       toast('Profile saved successfully to Supabase!', 'success');
     }
   };
-
   return (
     <>
       <div className="page-header">
         <p className="page-subtitle">Update your personal information</p>
       </div>
-
       <form className="admin-form" onSubmit={handleSave}>
         <div className="form-row">
           <div className="form-group">
@@ -158,7 +143,6 @@ export default function ProfilePage() {
             <input className="form-input" required value={form.logo} onChange={e => updateField('logo', e.target.value)} placeholder="YRDN" />
           </div>
         </div>
-
         <div className="form-group">
           <label className="form-label">Headline</label>
           <textarea
@@ -172,7 +156,6 @@ export default function ProfilePage() {
             Use line breaks for multi-line display
           </span>
         </div>
-
         <div className="form-group">
           <label className="form-label">Headline Accent Word</label>
           <input
@@ -182,7 +165,6 @@ export default function ProfilePage() {
             placeholder="Which word to style in accent color"
           />
         </div>
-
         <div className="form-group">
           <label className="form-label">Tagline</label>
           <textarea
@@ -192,7 +174,6 @@ export default function ProfilePage() {
             rows={2}
           />
         </div>
-
         <div className="form-group">
           <label className="form-label">Bio</label>
           <textarea
@@ -202,7 +183,6 @@ export default function ProfilePage() {
             rows={4}
           />
         </div>
-
         <div className="form-group" style={{ position: 'relative' }}>
           <label className="form-label">Location</label>
           <input
@@ -251,7 +231,6 @@ export default function ProfilePage() {
             </div>
           )}
         </div>
-
         <div className="form-group">
           <label className="form-label">Email</label>
           <input
@@ -261,7 +240,6 @@ export default function ProfilePage() {
             onChange={(e) => updateField('email', e.target.value)}
           />
         </div>
-
         <div className="form-group">
           <label className="form-label">Profile Photo</label>
           <FileDropzone 
@@ -271,7 +249,6 @@ export default function ProfilePage() {
             currentFile={form.portrait} 
           />
         </div>
-
         <div className="form-group">
           <label className="form-label">CV Document</label>
           <FileDropzone 
@@ -281,7 +258,6 @@ export default function ProfilePage() {
             currentFile={form.cvLink} 
           />
         </div>
-
         <div className="form-group">
           <label className="form-label">LinkedIn URL</label>
           <input
@@ -290,7 +266,6 @@ export default function ProfilePage() {
             onChange={(e) => updateField('socialsLinkedin', e.target.value)}
           />
         </div>
-
         <div className="form-group">
           <label className="form-label">Instagram URL</label>
           <input
@@ -299,7 +274,6 @@ export default function ProfilePage() {
             onChange={(e) => updateField('socialsInstagram', e.target.value)}
           />
         </div>
-
         <div className="form-group">
           <label className="form-label">GitHub URL</label>
           <input
@@ -308,7 +282,6 @@ export default function ProfilePage() {
             onChange={(e) => updateField('socialsGithub', e.target.value)}
           />
         </div>
-
         <div className="form-actions">
           <button type="submit" className="admin-btn primary">Save Changes</button>
         </div>

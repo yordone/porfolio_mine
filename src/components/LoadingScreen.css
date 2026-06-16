@@ -7,11 +7,9 @@
   justify-content: center;
   pointer-events: all;
 }
-
 .loading-screen.fade-out-bg {
   pointer-events: none;
 }
-
 .loading-grid {
   position: absolute;
   inset: 0;
@@ -20,33 +18,27 @@
   grid-template-rows: repeat(15, 1fr);
   gap: 0;
 }
-
 .loading-tile {
-  background-color: var(--color-text); /* Dark tile */
+  background-color: var(--color-text); 
   transition: opacity 0.3s ease, transform 0.4s ease;
   will-change: opacity, transform;
-  /* Add a tiny outline to prevent anti-aliasing gaps between tiles */
   outline: 1px solid var(--color-text);
   outline-offset: -1px;
 }
-
 .loading-tile.hidden {
   opacity: 0;
   transform: scale(0.8);
 }
-
 .loading-logo-wrapper {
   position: relative;
   z-index: 10000;
   color: var(--color-bg);
   transition: opacity 0.4s ease, transform 0.4s ease;
 }
-
 .loading-logo-wrapper.hidden {
   opacity: 0;
   transform: translateY(-10px);
 }
-
 .loading-logo {
   font-family: var(--font-heading);
   font-size: clamp(2.5rem, 5vw, 4rem);

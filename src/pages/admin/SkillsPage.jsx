@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { useToast } from '../../components/admin/AdminComponents';
 import { supabase } from '../../lib/supabase';
 import './SkillsPage.css';
-
 const CATEGORIES = [
   'FRONTEND',
   'BACKEND',
@@ -11,33 +10,27 @@ const CATEGORIES = [
   'UI/UX',
   'TOOLS & PLATFORM'
 ];
-
 export default function SkillsPage() {
   const [skills, setSkills] = useState([]);
   const [newSkill, setNewSkill] = useState('');
   const [selectedCategory, setSelectedCategory] = useState(CATEGORIES[0]);
   const toast = useToast();
-
   useEffect(() => {
     loadSkills();
   }, []);
-
   async function loadSkills() {
     const { data, error } = await supabase.from('skills').select('*').order('order', { ascending: true });
     if (data) setSkills(data);
     if (error) toast('Error loading skills: ' + error.message, 'error');
   }
-
   const handleAdd = async (e) => {
     e.preventDefault();
     if (!newSkill.trim()) return;
-
     toast('Adding skill...', 'info');
     const skillData = {
       name: `${selectedCategory}::${newSkill.trim()}`,
       order: skills.length + 1,
     };
-
     const { error } = await supabase.from('skills').insert([skillData]);
     if (error) {
       toast('Failed to add: ' + error.message, 'error');
@@ -47,7 +40,6 @@ export default function SkillsPage() {
       loadSkills();
     }
   };
-
   const handleDelete = async (id) => {
     toast('Deleting skill...', 'info');
     const { error } = await supabase.from('skills').delete().eq('id', id);
@@ -58,25 +50,20 @@ export default function SkillsPage() {
       loadSkills();
     }
   };
-
   return (
     <>
       <div className="page-header">
         <p className="page-subtitle">Manage your tools & skills</p>
       </div>
-
       <div className="skills-layout">
         <div className="skills-list">
           {skills.length === 0 && <div className="empty-state">No skills added yet.</div>}
           {CATEGORIES.map(cat => {
             const catSkills = skills.filter(s => {
               if (s.name.includes('::')) return s.name.startsWith(cat + '::');
-              // fallback if a skill doesn't have a category
               return cat === 'TOOLS & PLATFORM' && !s.name.includes('::');
             });
-
             if (catSkills.length === 0) return null;
-
             return (
               <div key={cat} className="skill-category-group" style={{ marginBottom: '24px', width: '100%' }}>
                 <h3 style={{ fontSize: '12px', fontWeight: 600, letterSpacing: '1px', color: '#888', marginBottom: '12px', width: '100%' }}>
@@ -104,7 +91,6 @@ export default function SkillsPage() {
             );
           })}
         </div>
-
         <form className="skills-form" onSubmit={handleAdd}>
           <div className="form-group">
             <label className="form-label">Add a new skill</label>

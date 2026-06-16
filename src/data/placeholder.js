@@ -1,13 +1,9 @@
-// =============================================
-// PLACEHOLDER DATA — swap with Supabase later
-// =============================================
-
 export const profile = {
   name: 'Sebastian Yordan Pratama',
   logo: 'YRDN',
   portrait: '/portrait.png',
   headline: 'Designing\nclarity\nfrom\ncomplexity.',
-  headlineAccent: 'clarity', // word to render in italic + accent color
+  headlineAccent: 'clarity', 
   tagline:
     'UI/UX & Graphic Designer based in Indonesia. Turning ideas into intentional, human-centered experiences.',
   bio: "I'm a UI/UX and Graphic Designer who believes that great design is invisible — it just feels right. My work lives at the intersection of structure, type, and human behavior.",
@@ -20,7 +16,6 @@ export const profile = {
     instagram: 'https://instagram.com'
   }
 };
-
 export const projects = [
   {
     id: '1',
@@ -56,7 +51,6 @@ export const projects = [
     order: 4,
   },
 ];
-
 export const skills = [
   { id: '1', name: 'Figma', order: 1 },
   { id: '2', name: 'Adobe Illustrator', order: 2 },

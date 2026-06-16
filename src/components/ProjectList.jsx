@@ -1,13 +1,10 @@
 import './ProjectList.css';
-
 export default function ProjectList({ projects }) {
   const years = projects.map((p) => p.year);
   const minYear = Math.min(...years);
   const maxYear = Math.max(...years);
   const yearRange = minYear === maxYear ? `${minYear}` : `${minYear}–${maxYear}`;
-
   const padIndex = (n) => String(n).padStart(2, '0');
-
   return (
     <section className="works-section" id="work">
       <div className="works-header">
@@ -17,7 +14,6 @@ export default function ProjectList({ projects }) {
         </span>
         <span className="works-year-range">{yearRange}</span>
       </div>
-
       {projects.map((project, index) => (
         <a
           key={project.id}

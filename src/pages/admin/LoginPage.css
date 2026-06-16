@@ -1,7 +1,3 @@
-/* =============================================
-   LOGIN PAGE
-   ============================================= */
-
 .login-page {
   min-height: 100vh;
   display: flex;
@@ -11,7 +7,6 @@
   padding: var(--space-page);
   cursor: auto;
 }
-
 .login-card {
   width: 100%;
   max-width: 400px;
@@ -19,7 +14,6 @@
   padding: 48px 40px;
   background: var(--color-bg);
 }
-
 .login-logo {
   display: flex;
   align-items: center;
@@ -29,14 +23,12 @@
   text-decoration: none;
   color: inherit;
 }
-
 .login-logo .logo-char {
   font-family: var(--font-heading);
   font-size: 24px;
   font-weight: 400;
   letter-spacing: 0.12em;
 }
-
 .login-logo .logo-dot {
   width: 6px;
   height: 6px;
@@ -44,7 +36,6 @@
   border-radius: 50%;
   margin-left: 2px;
 }
-
 .login-title {
   font-family: var(--font-heading);
   font-size: 24px;
@@ -52,7 +43,6 @@
   margin-bottom: 8px;
   text-align: center;
 }
-
 .login-subtitle {
   font-size: 13px;
   opacity: 0.5;
@@ -60,26 +50,22 @@
   margin-bottom: 32px;
   letter-spacing: 0.02em;
 }
-
 .login-form {
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
-
 .form-group {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
-
 .form-label {
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   opacity: 0.5;
 }
-
 .form-input {
   width: 100%;
   padding: 12px 14px;
@@ -91,15 +77,12 @@
   outline: none;
   transition: border-color 0.3s ease;
 }
-
 .form-input:focus {
   border-color: var(--color-accent);
 }
-
 .form-input::placeholder {
   opacity: 0.3;
 }
-
 .login-btn {
   width: 100%;
   padding: 14px;
@@ -114,17 +97,14 @@
   transition: background 0.3s ease, color 0.3s ease;
   margin-top: 8px;
 }
-
 .login-btn:hover {
   background: var(--color-accent);
   border-color: var(--color-accent);
 }
-
 .login-btn:disabled {
   opacity: 0.4;
   cursor: not-allowed;
 }
-
 .login-error {
   font-size: 13px;
   color: #c44;
@@ -133,7 +113,6 @@
   border: 1px solid rgba(204, 68, 68, 0.2);
   background: rgba(204, 68, 68, 0.05);
 }
-
 .login-back {
   display: block;
   text-align: center;
@@ -144,7 +123,6 @@
   transition: opacity 0.3s;
   cursor: pointer;
 }
-
 .login-back:hover {
   opacity: 1;
 }

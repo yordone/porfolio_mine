@@ -1,12 +1,10 @@
 import './AboutStrip.css';
-
 export default function AboutStrip({ bio, skills, email, cvLink, socials }) {
   const ensureAbsoluteUrl = (url) => {
     if (!url) return '';
     if (url.startsWith('http://') || url.startsWith('https://')) return url;
     return `https://${url}`;
   };
-
   return (
     <section className="about-strip" id="about">
       <div className="about-left">
@@ -15,7 +13,6 @@ export default function AboutStrip({ bio, skills, email, cvLink, socials }) {
           <hr className="strip-divider" />
           <p className="about-text">{bio}</p>
         </div>
-
         <div className="about-section contact-section">
           <p className="strip-label">Let's Work Together</p>
           <p className="contact-desc">Have a project in mind or just want to say hello?</p>
@@ -23,18 +20,15 @@ export default function AboutStrip({ bio, skills, email, cvLink, socials }) {
             {email} <span className="arrow-up">↗</span>
           </a>
         </div>
-
         <div className="about-actions">
           {cvLink && (
             <a href={cvLink} className="cv-btn" target="_blank" rel="noopener noreferrer">
               Download CV ↓
             </a>
           )}
-          
           {(cvLink && (socials?.linkedin || socials?.instagram)) && (
             <span className="actions-divider">|</span>
           )}
-
           <div className="social-links">
             {socials?.linkedin && (
               <a href={ensureAbsoluteUrl(socials.linkedin)} target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="LinkedIn">
@@ -64,7 +58,6 @@ export default function AboutStrip({ bio, skills, email, cvLink, socials }) {
           </div>
         </div>
       </div>
-
       <div className="about-right">
         <p className="strip-label">Tools &amp; Skills</p>
         <div className="tools-categories">
@@ -73,9 +66,7 @@ export default function AboutStrip({ bio, skills, email, cvLink, socials }) {
               if (s.name.includes('::')) return s.name.startsWith(cat + '::');
               return cat === 'TOOLS & PLATFORM' && !s.name.includes('::');
             });
-            
             if (catSkills.length === 0) return null;
-            
             return (
               <div key={cat} className="tools-category-group">
                 <h4 className="tools-category-title">{cat}</h4>

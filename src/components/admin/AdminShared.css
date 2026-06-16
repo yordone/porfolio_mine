@@ -1,18 +1,11 @@
-/* =============================================
-   SHARED ADMIN COMPONENTS
-   ============================================= */
-
-/* --- Stat Card --- */
 .stat-card {
   border: 1px solid var(--color-border-light);
   padding: 24px;
   transition: border-color 0.3s ease;
 }
-
 .stat-card:hover {
   border-color: var(--color-accent);
 }
-
 .stat-card-label {
   font-size: 11px;
   letter-spacing: 0.1em;
@@ -20,28 +13,23 @@
   opacity: 0.4;
   margin-bottom: 8px;
 }
-
 .stat-card-value {
   font-family: var(--font-heading);
   font-size: 32px;
   font-weight: 400;
   line-height: 1;
 }
-
 .stat-card-sub {
   font-size: 12px;
   opacity: 0.45;
   margin-top: 6px;
 }
-
-/* --- Toggle --- */
 .admin-toggle {
   display: flex;
   align-items: center;
   gap: 10px;
   cursor: pointer;
 }
-
 .toggle-track {
   width: 40px;
   height: 22px;
@@ -51,12 +39,10 @@
   transition: background 0.3s ease;
   border: 1px solid var(--color-border-light);
 }
-
 .toggle-track.active {
   background: var(--color-accent);
   border-color: var(--color-accent);
 }
-
 .toggle-thumb {
   width: 16px;
   height: 16px;
@@ -68,18 +54,14 @@
   transition: transform 0.3s var(--ease-out);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
 }
-
 .toggle-track.active .toggle-thumb {
   transform: translateX(18px);
 }
-
 .toggle-label {
   font-size: 13px;
   opacity: 0.7;
   letter-spacing: 0.02em;
 }
-
-/* --- Toast --- */
 .toast-container {
   position: fixed;
   bottom: 24px;
@@ -89,7 +71,6 @@
   flex-direction: column;
   gap: 8px;
 }
-
 .toast {
   background: var(--color-text);
   color: var(--color-bg);
@@ -103,15 +84,12 @@
   animation: toast-in 0.3s var(--ease-out);
   max-width: 360px;
 }
-
 .toast.success {
   border-left: 3px solid var(--color-available);
 }
-
 .toast.error {
   border-left: 3px solid #c44;
 }
-
 .toast-close {
   background: none;
   border: none;
@@ -122,11 +100,9 @@
   padding: 0 0 0 8px;
   transition: opacity 0.2s;
 }
-
 .toast-close:hover {
   opacity: 1;
 }
-
 @keyframes toast-in {
   from {
     opacity: 0;
@@ -137,8 +113,6 @@
     transform: translateY(0);
   }
 }
-
-/* --- Admin Buttons --- */
 .admin-btn {
   padding: 10px 20px;
   font-family: var(--font-body);
@@ -151,43 +125,34 @@
   cursor: pointer;
   transition: background 0.3s ease, color 0.3s ease;
 }
-
 .admin-btn:hover {
   background: var(--color-text);
   color: var(--color-bg);
 }
-
 .admin-btn.primary {
   background: var(--color-text);
   color: var(--color-bg);
 }
-
 .admin-btn.primary:hover {
   background: var(--color-accent);
   border-color: var(--color-accent);
 }
-
 .admin-btn.danger {
   border-color: #c44;
   color: #c44;
 }
-
 .admin-btn.danger:hover {
   background: #c44;
   color: var(--color-bg);
 }
-
 .admin-btn.small {
   padding: 6px 12px;
   font-size: 11px;
 }
-
-/* --- Admin Table --- */
 .admin-table {
   width: 100%;
   border-collapse: collapse;
 }
-
 .admin-table th {
   font-size: 11px;
   letter-spacing: 0.1em;
@@ -198,45 +163,37 @@
   border-bottom: 1px solid var(--color-border);
   font-weight: 400;
 }
-
 .admin-table td {
   padding: 14px 16px;
   font-size: 14px;
   border-bottom: 1px solid var(--color-border-light);
   vertical-align: middle;
 }
-
 .admin-table tr:hover td {
   background: rgba(139, 111, 78, 0.03);
 }
-
 .admin-table .actions {
   display: flex;
   gap: 8px;
   justify-content: flex-end;
 }
-
-/* --- Admin Form --- */
 .admin-form {
   display: flex;
   flex-direction: column;
   gap: 24px;
   max-width: 600px;
 }
-
 .admin-form .form-group {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
-
 .admin-form .form-label {
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   opacity: 0.5;
 }
-
 .admin-form .form-input,
 .admin-form .form-textarea {
   width: 100%;
@@ -249,25 +206,20 @@
   outline: none;
   transition: border-color 0.3s ease;
 }
-
 .admin-form .form-input:focus,
 .admin-form .form-textarea:focus {
   border-color: var(--color-accent);
 }
-
 .admin-form .form-textarea {
   resize: vertical;
   min-height: 100px;
   line-height: 1.6;
 }
-
 .admin-form .form-actions {
   display: flex;
   gap: 12px;
   padding-top: 8px;
 }
-
-/* --- Modal Overlay --- */
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -281,7 +233,6 @@
   z-index: 500;
   animation: fade-in 0.2s ease;
 }
-
 .modal-card {
   background: var(--color-bg);
   border: 1px solid var(--color-border);
@@ -292,20 +243,17 @@
   padding: 32px;
   animation: modal-in 0.3s var(--ease-out);
 }
-
 .modal-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 24px;
 }
-
 .modal-title {
   font-family: var(--font-heading);
   font-size: 20px;
   font-weight: 400;
 }
-
 .modal-close {
   background: none;
   border: none;
@@ -315,16 +263,13 @@
   transition: opacity 0.2s;
   color: var(--color-text);
 }
-
 .modal-close:hover {
   opacity: 1;
 }
-
 @keyframes fade-in {
   from { opacity: 0; }
   to { opacity: 1; }
 }
-
 @keyframes modal-in {
   from {
     opacity: 0;
@@ -335,8 +280,6 @@
     transform: translateY(0);
   }
 }
-
-/* --- Status Badge --- */
 .status-badge {
   display: inline-flex;
   align-items: center;
@@ -347,31 +290,24 @@
   padding: 4px 10px;
   border: 1px solid var(--color-border-light);
 }
-
 .status-badge.published {
   color: var(--color-available);
   border-color: rgba(76, 175, 80, 0.3);
 }
-
 .status-badge.draft {
   opacity: 0.5;
 }
-
-/* --- Page header --- */
 .page-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 32px;
 }
-
 .page-subtitle {
   font-size: 13px;
   opacity: 0.45;
   letter-spacing: 0.02em;
 }
-
-/* --- File Dropzone --- */
 .file-dropzone {
   border: 1px dashed var(--color-border-light);
   padding: 24px;
@@ -380,12 +316,10 @@
   position: relative;
   background: rgba(139, 111, 78, 0.02);
 }
-
 .file-dropzone.active {
   border-color: var(--color-accent);
   background: rgba(139, 111, 78, 0.05);
 }
-
 .file-dropzone-input {
   position: absolute;
   width: 100%;
@@ -396,25 +330,21 @@
   cursor: pointer;
   z-index: 10;
 }
-
 .file-dropzone-label {
   display: block;
   width: 100%;
   height: 100%;
-  pointer-events: none; /* Let input handle clicks */
+  pointer-events: none; 
 }
-
 .file-dropzone-content p {
   font-size: 14px;
   margin-bottom: 4px;
 }
-
 .file-dropzone-sub {
   font-size: 12px;
   opacity: 0.5;
   display: block;
 }
-
 .file-dropzone-current {
   margin-top: 12px;
   font-size: 12px;

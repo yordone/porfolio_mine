@@ -1,5 +1,4 @@
 import './Navbar.css';
-
 export default function Navbar({ logo, available }) {
   const displayLogo = logo || 'YRDN';
   return (
@@ -12,13 +11,11 @@ export default function Navbar({ logo, available }) {
         </span>
         <span className="logo-dot" />
       </a>
-
       <div className="nav-links">
         <a href="#work">Work</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </div>
-
       <span className="nav-status">
         {available && <span className="status-dot" />}
         {available ? 'Available for freelance' : 'Currently unavailable'}
