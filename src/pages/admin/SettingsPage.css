@@ -1,0 +1,39 @@
+/* =============================================
+   SETTINGS PAGE
+   ============================================= */
+
+.settings-section {
+  margin-bottom: 40px;
+  max-width: 500px;
+}
+
+.settings-section-title {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+
+.settings-section-desc {
+  font-size: 13px;
+  opacity: 0.45;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.settings-divider {
+  height: 1px;
+  background: var(--color-border-light);
+  margin: 32px 0;
+  max-width: 500px;
+}
+
+.danger-zone {
+  border: 1px solid rgba(204, 68, 68, 0.2);
+  padding: 24px;
+  max-width: 500px;
+}
+
+.danger-zone .settings-section-title {
+  color: #c44;
+}

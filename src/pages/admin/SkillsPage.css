@@ -1,0 +1,52 @@
+/* =============================================
+   SKILLS PAGE
+   ============================================= */
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.skill-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: var(--color-bg-alt, #f5f4f0);
+  border: 1px solid var(--color-border-light, #e1dcd0);
+  font-size: 14px;
+  border-radius: 40px;
+  transition: all 0.2s ease;
+}
+
+.skill-item:hover {
+  background: var(--color-border-light, #e1dcd0);
+}
+
+.skill-name {
+  font-weight: 500;
+}
+
+.skill-delete {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0 0 2px 0;
+  margin-left: 4px;
+  font-size: 18px;
+  line-height: 1;
+  color: inherit;
+  opacity: 0.4;
+  transition: all 0.2s ease;
+}
+
+.skill-delete:hover {
+  opacity: 1;
+  color: #d32f2f;
+}
+
+.skills-form {
+  max-width: 500px;
+}

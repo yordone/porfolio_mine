@@ -1,0 +1,224 @@
+/* =============================================
+   PROJECT LIST
+   ============================================= */
+
+.works-section {
+  /* anchor for smooth scroll */
+}
+
+.works-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  padding: 20px var(--space-page);
+  border-bottom: 1px solid var(--color-border);
+  align-items: center;
+}
+
+.works-label,
+.works-count,
+.works-year-range {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.4;
+}
+
+.works-count {
+  text-align: center;
+}
+
+.works-year-range {
+  text-align: right;
+}
+
+/* --- Project Row --- */
+.project-row {
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--space-page);
+  border-bottom: 1px solid var(--color-border-light);
+  cursor: none;
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+}
+
+.proj-main {
+  display: grid;
+  grid-template-columns: 48px 1fr auto auto 24px;
+  align-items: center;
+  gap: 24px;
+  min-height: 72px;
+  width: 100%;
+}
+
+/* Full-bleed dark hover fill */
+.project-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--color-text);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease-out);
+  z-index: 0;
+}
+
+.project-row:hover::before {
+  transform: scaleX(1);
+}
+
+.project-row > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Text inversion on hover */
+.project-row:hover .proj-num,
+.project-row:hover .proj-name,
+.project-row:hover .proj-tag,
+.project-row:hover .proj-year,
+.project-row:hover .proj-desc,
+.project-row:hover .proj-tool {
+  color: var(--color-bg);
+}
+
+.project-row:hover .proj-num,
+.project-row:hover .proj-year,
+.project-row:hover .proj-tag {
+  opacity: 1;
+}
+
+.project-row:hover .proj-desc {
+  opacity: 0.8;
+}
+
+.project-row:hover .proj-tool {
+  border-color: rgba(242, 240, 235, 0.3); /* inverted light border */
+}
+
+.proj-num {
+  font-size: 11px;
+  opacity: 0.3;
+  letter-spacing: 0.05em;
+  transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+.proj-name {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 400;
+  transition: color 0.3s ease;
+}
+
+.proj-tag {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.4;
+  transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+.proj-year {
+  font-size: 12px;
+  opacity: 0.3;
+  transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+/* Hover arrow indicator */
+.proj-arrow {
+  font-size: 14px;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease, color 0.3s ease;
+  transform: translateX(-8px);
+}
+
+.project-row:hover .proj-arrow {
+  opacity: 1;
+  transform: translateX(0);
+  color: var(--color-bg);
+}
+
+/* Hover Details (Description & Tools) */
+.proj-details {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 24px;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.4s var(--ease-out), opacity 0.3s ease, margin 0.4s var(--ease-out);
+}
+
+.project-row:hover .proj-details {
+  max-height: 150px;
+  opacity: 1;
+  margin-bottom: 24px;
+}
+
+.proj-details-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 600px;
+}
+
+.proj-desc {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+  opacity: 0.7;
+  transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+.proj-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.proj-tool {
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 40px;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+/* --- Mobile --- */
+@media (max-width: 768px) {
+  .works-header {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .works-year-range {
+    display: none;
+  }
+
+  .works-count {
+    text-align: right;
+  }
+
+  .project-row {
+    grid-template-columns: 32px 1fr auto;
+    gap: 12px;
+    min-height: 60px;
+  }
+
+  .proj-tag {
+    display: none;
+  }
+
+  .proj-name {
+    font-size: 16px;
+  }
+
+  .proj-arrow {
+    display: none;
+  }
+}
